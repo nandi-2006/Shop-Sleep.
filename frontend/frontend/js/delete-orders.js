@@ -1,5 +1,5 @@
 
-const API = "http://localhost:5000/api/orders";
+const API = "https://shop-sleep-1.onrender.com/api/orders";
 
 const grid = document.getElementById("orders");
 const message = document.getElementById("message");

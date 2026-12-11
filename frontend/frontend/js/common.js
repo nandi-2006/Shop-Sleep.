@@ -1,5 +1,5 @@
 // Shared by all pages
-const API_URL = 'http://localhost:5000/api/products';
+const API_URL = 'https://shop-sleep-1.onrender.com/api/products';
 const CATEGORIES = ['Electronics', 'Clothing', 'Groceries', 'Books', 'Other'];
 
 // Make text safe to put inside HTML

@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = "https://shop-sleep-1.onrender.com/api/products";
 
 function getAdminAuthorization() {
   const username = prompt("Enter admin username:");
