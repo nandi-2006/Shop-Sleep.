@@ -228,6 +228,15 @@
     const countSpan = document.getElementById("count");
 
     let allProducts = [];
+    function getAdminAuthorization() {
+  const username = prompt("Enter admin username:");
+  if (username === null) return null;
+
+  const password = prompt("Enter admin password:");
+  if (password === null) return null;
+
+  return "Basic " + btoa(`${username}:${password}`);
+}
 
     // Escape HTML to prevent unwanted HTML injection
     function escapeHTML(text) {
@@ -424,13 +433,20 @@
       button.textContent = "Saving...";
 
       try {
-        const response = await fetch(API_URL + "/" + id, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(updated)
-        });
+  const authorization = getAdminAuthorization();
+
+  if (!authorization) {
+    throw new Error("Admin authentication cancelled.");
+  }
+
+  const response = await fetch(API_URL + "/" + id, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": authorization
+    },
+    body: JSON.stringify(updated)
+  });
 
         const data = await response.json();
 

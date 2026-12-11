@@ -1,11 +1,8 @@
-console.log("orderRoutes.js is loaded");
 
 const express = require("express");
 const router = express.Router();
 
-router.get("/test", (req, res) => {
-  res.send("Order routes are working");
-});
+const adminAuth = require("../middleware/adminAuth");
 
 const {
   createOrder,
@@ -15,19 +12,13 @@ const {
   deleteOrder,
 } = require("../controllers/orderController");
 
-// Create order
+// Public route: customers can place orders
 router.post("/", createOrder);
 
-// Get all orders
-router.get("/", getAllOrders);
-
-// Get order by ID
-router.get("/:id", getOrderById);
-
-// Update order
-router.put("/:id", updateOrder);
-
-// Delete order
-router.delete("/:id", deleteOrder);
+// Admin-only routes
+router.get("/", adminAuth, getAllOrders);
+router.get("/:id", adminAuth, getOrderById);
+router.put("/:id", adminAuth, updateOrder);
+router.delete("/:id", adminAuth, deleteOrder);
 
 module.exports = router;
