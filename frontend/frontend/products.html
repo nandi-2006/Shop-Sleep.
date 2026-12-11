@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Shop & Sleep</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #F9F7F2;
+      color: #333;
+    }
+
+    nav {
+      background: #F2EBDD;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #642D3B;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+    }
+
+    nav a:hover {
+      color: #642D3B;
+    }
+
+    .heading {
+      padding: 45px 8% 25px;
+      text-align: center;
+    }
+
+    .heading h1 {
+      color: #642D3B;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .heading p {
+      color: #777;
+    }
+
+    .filters {
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .filters input,
+    .filters select {
+      padding: 12px;
+      border: 1px solid #D6D0C5;
+      border-radius: 5px;
+      background: white;
+      font-size: 14px;
+    }
+
+    .filters input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .filters select {
+      min-width: 170px;
+    }
+
+    .product-grid {
+      padding: 25px 8% 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-icon {
+      height: 150px;
+      background: #E5E6DE;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 55px;
+      margin-bottom: 18px;
+    }
+
+    .product-card h3 {
+      color: #642D3B;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .category {
+      display: inline-block;
+      background: #F2EBDD;
+      color: #642D3B;
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .category-card {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+}
+
+    .stock {
+      font-size: 13px;
+      color: #68745F;
+      margin-bottom: 15px;
+    }
+
+    .out-of-stock {
+      color: #B33A3A;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-actions button {
+      width: 100%;
+      padding: 11px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .wishlist-btn {
+      border: 1px solid #642D3B;
+      background: white;
+      color: #642D3B;
+    }
+
+    .wishlist-btn:hover {
+      background: #F2EBDD;
+    }
+
+    .cart-btn {
+      border: none;
+      background: #642D3B;
+      color: white;
+    }
+
+    .cart-btn:hover {
+      background: #48202B;
+    }
+
+    .cart-btn:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+
+    .message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 30px;
+      color: #777;
+    }
+
+    footer {
+      background: #642D3B;
+      color: #F2EBDD;
+      text-align: center;
+      padding: 25px;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Shop & Sleep</div>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+    </ul>
+  </nav>
+
+  <section class="heading">
+    <h1>Our Products</h1>
+    <p>Explore our collection and find your everyday essentials.</p>
+  </section>
+
+  <section class="filters">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search products..."
+    >
+
+    <select id="categoryFilter">
+      <option value="All">All Categories</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Clothing">Clothing</option>
+      <option value="Groceries">Groceries</option>
+      <option value="Books">Books</option>
+      <option value="Other">Other</option>
+    </select>
+  </section>
+
+  <section class="product-grid" id="productGrid">
+    <p class="message">Loading products...</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Shop & Sleep. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const API = "http://localhost:5000/api/products";
+
+    const productGrid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    const params = new URLSearchParams(window.location.search);
+const selectedCategory = params.get("category");
+
+if (selectedCategory) {
+  categoryFilter.value = selectedCategory;
+}
+
+    let products = [];
+
+    const categoryIcons = {
+      Electronics: "💻",
+      Clothing: "👕",
+      Groceries: "🥑",
+      Books: "📚",
+      Other: "🛍️"
+    };
+
+    function escapeHTML(value) {
+      const div = document.createElement("div");
+      div.textContent = value ?? "";
+      return div.innerHTML;
+    }
+
+    function getWishlist() {
+      return JSON.parse(
+        localStorage.getItem("shopSleepWishlist") || "[]"
+      );
+    }
+
+    function getCart() {
+      return JSON.parse(
+        localStorage.getItem("shopSleepCart") || "[]"
+      );
+    }
+
+    function addToWishlist(productId) {
+      const wishlist = getWishlist();
+
+      const alreadyAdded = wishlist.some(
+        item => String(item._id) === String(productId)
+      );
+
+      if (alreadyAdded) {
+        alert("This product is already in your wishlist!");
+        return;
+      }
+
+      const product = products.find(
+        item => String(item._id) === String(productId)
+      );
+
+      if (!product) return;
+
+      wishlist.push(product);
+
+      localStorage.setItem(
+        "shopSleepWishlist",
+        JSON.stringify(wishlist)
+      );
+
+      alert("Product added to your wishlist! ❤️");
+      filterProducts();
+    }
+
+    function addToCart(productId) {
+      const product = products.find(
+        item => String(item._id) === String(productId)
+      );
+
+      if (!product) return;
+
+      const stock = Number(product.quantity);
+
+      if (stock <= 0) {
+        alert("This product is out of stock.");
+        return;
+      }
+
+      const cart = getCart();
+
+      const existingItem = cart.find(
+        item => String(item._id) === String(productId)
+      );
+
+      if (existingItem) {
+        if (Number(existingItem.quantity) >= stock) {
+          alert("You have already added the maximum available stock.");
+          return;
+        }
+
+        existingItem.quantity += 1;
+        existingItem.stock = stock;
+      } else {
+        cart.push({
+          _id: product._id,
+          name: product.name,
+          description: product.description,
+          category: product.category,
+          price: product.price,
+          quantity: 1,
+          stock: stock
+        });
+      }
+
+      localStorage.setItem(
+        "shopSleepCart",
+        JSON.stringify(cart)
+      );
+
+      alert("Product added to your cart! 🛒");
+    }
+
+    function displayProducts(list) {
+      if (list.length === 0) {
+        productGrid.innerHTML =
+          '<p class="message">No products found.</p>';
+        return;
+      }
+
+      const wishlist = getWishlist();
+
+      productGrid.innerHTML = list.map(product => {
+        const icon = categoryIcons[product.category] || "🛍️";
+        const inStock = Number(product.quantity) > 0;
+
+        const isWishlisted = wishlist.some(
+          item => String(item._id) === String(product._id)
+        );
+
+        return `
+          <div class="product-card">
+            <div class="product-icon">${icon}</div>
+
+            <span class="category">
+              ${escapeHTML(product.category)}
+            </span>
+
+            <h3>${escapeHTML(product.name)}</h3>
+
+            <p>${escapeHTML(product.description || "No description available.")}</p>
+
+            <div class="price">
+              ₹${Number(product.price).toFixed(2)}
+            </div>
+
+            <div class="stock ${inStock ? "" : "out-of-stock"}">
+              ${inStock ? "In Stock: " + Number(product.quantity) : "Out of Stock"}
+            </div>
+
+            <div class="product-actions">
+              <button
+                class="wishlist-btn"
+                onclick="addToWishlist('${product._id}')"
+              >
+                ${isWishlisted ? "❤️ Added to Wishlist" : "♡ Add to Wishlist"}
+              </button>
+
+              <button
+                class="cart-btn"
+                onclick="addToCart('${product._id}')"
+                ${inStock ? "" : "disabled"}
+              >
+                ${inStock ? "Add to Cart 🛒" : "Out of Stock"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterProducts() {
+      const search = searchInput.value.toLowerCase().trim();
+      const category = categoryFilter.value;
+
+      const filtered = products.filter(product => {
+        const matchesSearch =
+          product.name.toLowerCase().includes(search) ||
+          (product.description || "").toLowerCase().includes(search);
+
+        const matchesCategory =
+          category === "All" || product.category === category;
+
+        return matchesSearch && matchesCategory;
+      });
+
+      displayProducts(filtered);
+    }
+
+    async function loadProducts() {
+      try {
+        const response = await fetch(API);
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch products");
+        }
+
+        const data = await response.json();
+        products = data.products || [];
+
+        filterProducts();
+
+      } catch (error) {
+        productGrid.innerHTML =
+          '<p class="message">Unable to load products. Please check your backend.</p>';
+
+        console.error(error);
+      }
+    }
+
+    searchInput.addEventListener("input", filterProducts);
+    categoryFilter.addEventListener("change", filterProducts);
+
+    loadProducts();
+  </script>
+
+</body>
+</html>

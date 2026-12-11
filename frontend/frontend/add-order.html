@@ -1,0 +1,73 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Order</title>
+  <link rel="icon" type="image/png" href="images/shopping.png">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; color: #222; }
+    nav { background: #2c3e50; padding: 14px 24px; }
+    nav a { color: #fff; text-decoration: none; margin-right: 20px; font-weight: bold; }
+    nav a.active { border-bottom: 2px solid #f1c40f; }
+    .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+    form, .item-row { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 2px 8px #0001; }
+    label { display: block; font-weight: bold; margin: 12px 0 5px; }
+    input, select { width: 100%; padding: 9px; border: 1px solid #ccc; border-radius: 4px; }
+    .item-row { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: end; margin: 12px 0; }
+    button { padding: 9px 14px; border: 0; border-radius: 4px; color: white; background: #27ae60; cursor: pointer; }
+    button:disabled { background: #aaa; cursor: not-allowed; }
+    .secondary { background: #3498db; }
+    .remove { background: #e74c3c; }
+    .total { font-size: 18px; font-weight: bold; margin-top: 18px; }
+    .message { padding: 10px; margin-top: 12px; display: none; border-radius: 4px; }
+    .message.success { display: block; background: #e8f8ee; color: #1e7e44; }
+    .message.error { display: block; background: #fdecea; color: #b02a1a; }
+    @media (max-width: 600px) { .item-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="add-product.html">Add Product</a>
+    <a href="products.html">All Products</a>
+    <a href="update-product.html">Update Products</a>
+    <a href="delete-product.html">Delete Products</a>
+    <a class="active" href="add-order.html">Add Order</a>
+    <a href="update-orders.html">Update Orders</a>
+    <a href="delete-orders.html">Delete Orders</a>
+  </nav>
+
+  <main class="container">
+    <h1>Add Order</h1>
+
+    <form id="orderForm">
+      <label for="customerName">Customer name *</label>
+      <input id="customerName" type="text" required>
+
+      <label for="phone">Phone (10 digits) *</label>
+      <input id="phone" type="tel" inputmode="numeric"
+             pattern="[0-9]{10}" maxlength="10" required>
+
+      <h2>Items</h2>
+      <div id="items"></div>
+
+      <button type="button" class="secondary" id="addItem">
+        Add another item
+      </button>
+
+      <p class="total">Total Amount: ₹<span id="totalAmount">0.00</span></p>
+
+      <p>
+        <button type="submit" id="saveOrder">Save Order</button>
+      </p>
+    </form>
+
+    <div id="message" class="message" role="status"></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/add-order.js"></script>
+</body>
+</html>

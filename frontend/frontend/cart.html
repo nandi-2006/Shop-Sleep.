@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart | Shop & Sleep</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #F9F7F2;
+      color: #333;
+    }
+
+    nav {
+      background: #F2EBDD;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #642D3B;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+    }
+
+    nav a:hover {
+      color: #642D3B;
+    }
+
+    .heading {
+      text-align: center;
+      padding: 40px 8% 25px;
+    }
+
+    .heading h1 {
+      color: #642D3B;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .heading p {
+      color: #777;
+    }
+
+    .container {
+      padding: 25px 8% 60px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cart-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .product-icon {
+      width: 100px;
+      height: 100px;
+      flex-shrink: 0;
+      background: #E5E6DE;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+    }
+
+    .product-details {
+      flex: 1;
+    }
+
+    .product-details h3 {
+      color: #642D3B;
+      margin-bottom: 8px;
+    }
+
+    .product-details p {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .item-price {
+      font-weight: bold;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .quantity-controls button {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #642D3B;
+      background: white;
+      color: #642D3B;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      border: none;
+      background: none;
+      color: #A33A45;
+      cursor: pointer;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .summary {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .summary h2 {
+      color: #642D3B;
+      margin-bottom: 22px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      color: #666;
+    }
+
+    .total-row {
+      border-top: 1px solid #ddd;
+      padding-top: 18px;
+      font-size: 19px;
+      font-weight: bold;
+      color: #642D3B;
+    }
+
+    .summary input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: 1px solid #D6D0C5;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: #642D3B;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .checkout-btn:hover {
+      background: #48202B;
+    }
+
+    .checkout-btn:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+
+    .message {
+      text-align: center;
+      padding: 35px;
+      color: #777;
+    }
+
+    .browse-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 22px;
+      background: #642D3B;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    #orderMessage {
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    footer {
+      background: #642D3B;
+      color: #F2EBDD;
+      text-align: center;
+      padding: 25px;
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+
+      .cart-card {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Shop & Sleep</div>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+    </ul>
+  </nav>
+
+  <section class="heading">
+    <h1>My Shopping Cart</h1>
+    <p>Review your items before placing your order.</p>
+  </section>
+
+  <main class="container">
+
+    <section class="cart-items" id="cartItems">
+      <p class="message">Loading cart...</p>
+    </section>
+
+    <section class="summary">
+      <h2>Order Summary</h2>
+
+      <div class="summary-row">
+        <span>Items</span>
+        <span id="itemCount">0</span>
+      </div>
+
+      <div class="summary-row total-row">
+        <span>Total</span>
+        <span id="totalAmount">₹0.00</span>
+      </div>
+
+      <form id="checkoutForm">
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Your full name"
+          required
+        >
+
+        <input
+          type="tel"
+          id="phone"
+          placeholder="10-digit phone number"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          required
+        >
+
+        <button type="submit" class="checkout-btn" id="checkoutBtn">
+          Place Order
+        </button>
+      </form>
+
+      <p id="orderMessage"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Shop & Sleep. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const ORDER_API = "http://localhost:5000/api/orders";
+
+    const cartItems = document.getElementById("cartItems");
+    const itemCount = document.getElementById("itemCount");
+    const totalAmount = document.getElementById("totalAmount");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const orderMessage = document.getElementById("orderMessage");
+
+    const categoryIcons = {
+      Electronics: "💻",
+      Clothing: "👕",
+      Groceries: "🥑",
+      Books: "📚",
+      Other: "🛍️"
+    };
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem("shopSleepCart") || "[]");
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem("shopSleepCart", JSON.stringify(cart));
+    }
+
+    function displayCart() {
+      const cart = getCart();
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="message">
+            <h2>Your cart is empty!</h2>
+            <p>Explore our products and add something you like.</p>
+            <a href="products.html" class="browse-btn">
+              Browse Products
+            </a>
+          </div>
+        `;
+
+        itemCount.textContent = "0";
+        totalAmount.textContent = "₹0.00";
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+
+      let total = 0;
+      let count = 0;
+
+      cartItems.innerHTML = cart.map(product => {
+        const price = Number(product.price);
+        const quantity = Number(product.quantity);
+        const subtotal = price * quantity;
+
+        total += subtotal;
+        count += quantity;
+
+        const icon = categoryIcons[product.category] || "🛍️";
+
+        return `
+          <div class="cart-card">
+            <div class="product-icon">${icon}</div>
+
+            <div class="product-details">
+              <h3>${escapeHTML(product.name)}</h3>
+
+              <p>${escapeHTML(product.category)}</p>
+
+              <div class="item-price">
+                ₹${price.toFixed(2)}
+              </div>
+
+              <div class="quantity-controls">
+                <button
+                  type="button"
+                  onclick="changeQuantity('${escapeHTML(product._id)}', -1)"
+                >−</button>
+
+                <span>${quantity}</span>
+
+                <button
+                  type="button"
+                  onclick="changeQuantity('${escapeHTML(product._id)}', 1)"
+                >+</button>
+              </div>
+
+              <button
+                type="button"
+                class="remove-btn"
+                onclick="removeFromCart('${escapeHTML(product._id)}')"
+              >
+                Remove item
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      itemCount.textContent = count;
+      totalAmount.textContent = `₹${total.toFixed(2)}`;
+    }
+
+    function escapeHTML(value) {
+      const div = document.createElement("div");
+      div.textContent = value ?? "";
+      return div.innerHTML;
+    }
+
+    function changeQuantity(productId, change) {
+      const cart = getCart();
+
+      const product = cart.find(
+        item => String(item._id) === String(productId)
+      );
+
+      if (!product) return;
+
+      const newQuantity = Number(product.quantity) + change;
+
+      if (newQuantity < 1) return;
+
+      if (newQuantity > Number(product.stock)) {
+        alert("You cannot add more than the available stock.");
+        return;
+      }
+
+      product.quantity = newQuantity;
+
+      saveCart(cart);
+      displayCart();
+    }
+
+    function removeFromCart(productId) {
+      const cart = getCart().filter(
+        item => String(item._id) !== String(productId)
+      );
+
+      saveCart(cart);
+      displayCart();
+    }
+
+    checkoutForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const cart = getCart();
+
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        orderMessage.textContent = "Please enter a valid 10-digit phone number.";
+        orderMessage.style.color = "#B33A3A";
+        return;
+      }
+
+      const orderData = {
+        customerName,
+        phone,
+        items: cart.map(product => ({
+          product: product._id,
+          quantity: Number(product.quantity),
+          price: Number(product.price)
+        }))
+      };
+
+      try {
+        checkoutBtn.disabled = true;
+        checkoutBtn.textContent = "Placing Order...";
+
+        const response = await fetch(ORDER_API, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Unable to place order.");
+        }
+
+        localStorage.removeItem("shopSleepCart");
+
+        orderMessage.textContent =
+          "Your order has been placed successfully! Thank you for shopping with us.";
+
+        orderMessage.style.color = "#68745F";
+
+        checkoutForm.reset();
+        displayCart();
+
+      } catch (error) {
+        orderMessage.textContent = error.message;
+        orderMessage.style.color = "#B33A3A";
+      } finally {
+        checkoutBtn.textContent = "Place Order";
+
+        if (getCart().length > 0) {
+          checkoutBtn.disabled = false;
+        }
+      }
+    });
+
+    displayCart();
+  </script>
+
+</body>
+</html>

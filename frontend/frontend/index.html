@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop & Sleep  | Your Everyday Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #F9F7F2;
+      color: #333;
+    }
+
+    /* Navigation */
+    nav {
+      background: #F2EBDD;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #642D3B;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #642D3B;
+    }
+
+    /* Hero section */
+    .hero {
+      min-height: 430px;
+      background: #A3AA9B;
+      display: flex;
+      align-items: center;
+      padding: 60px 10%;
+    }
+
+    .hero-content {
+      max-width: 550px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      color: #642D3B;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .shop-btn {
+      display: inline-block;
+      background: #642D3B;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .shop-btn:hover {
+      background: #48202B;
+    }
+
+    /* Categories */
+    .categories {
+      padding: 55px 8%;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 30px;
+      color: #642D3B;
+      margin-bottom: 12px;
+    }
+
+    .section-description {
+      color: #777;
+      margin-bottom: 35px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+    }
+
+    .category-card {
+      background: #F2EBDD;
+      padding: 30px 15px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #642D3B;
+    }
+
+    .category-card span {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .category-card {
+  display: block;
+  text-decoration: none;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+    /* Products */
+    .featured {
+      padding: 55px 8%;
+      background: #F2EBDD;
+      text-align: center;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 35px;
+      text-align: left;
+    }
+
+    .product-card {
+      background: #F9F7F2;
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .product-icon {
+      height: 120px;
+      background: #E5E6DE;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 48px;
+      margin-bottom: 18px;
+    }
+
+    .product-card h3 {
+      color: #642D3B;
+      margin-bottom: 9px;
+    }
+
+    .product-card p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .stock {
+      font-size: 13px;
+      color: #68745F;
+      margin-top: 8px;
+    }
+
+    .message {
+      margin-top: 25px;
+      color: #777;
+    }
+
+    .browse-btn {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 13px 25px;
+      background: #642D3B;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    /* Footer */
+    footer {
+      background: #642D3B;
+      color: #F2EBDD;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+      }
+
+      nav ul {
+        gap: 16px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+ <nav>
+  <div class="logo">Shop & Sleep</div>
+
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="wishlist.html">Wishlist ❤️</a></li>
+    <li><a href="cart.html">Cart 🛒</a></li>
+  </ul>
+</nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Simple Choices. Better Living.</h1>
+
+      <p>
+        Discover everyday essentials, thoughtfully selected
+        for your daily needs. Explore our collection and find
+        something you love.
+      </p>
+
+      <a href="products.html" class="shop-btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories">
+  <h2 class="section-title">Shop by Category</h2>
+  <p class="section-description">
+    Explore our collection by category.
+  </p>
+
+  <div class="category-grid">
+    <a href="products.html?category=Electronics" class="category-card">
+      <span>💻</span>
+      Electronics
+    </a>
+
+    <a href="products.html?category=Clothing" class="category-card">
+      <span>👕</span>
+      Clothing
+    </a>
+
+    <a href="products.html?category=Groceries" class="category-card">
+      <span>🥑</span>
+      Groceries
+    </a>
+
+    <a href="products.html?category=Books" class="category-card">
+      <span>📚</span>
+      Books
+    </a>
+  </div>
+</section>
+
+  <!-- Featured Products -->
+  <section class="featured">
+    <h2 class="section-title">Featured Products</h2>
+
+    <p class="section-description">
+      Take a look at some of the products available in our store.
+    </p>
+
+    <div class="product-grid" id="productGrid">
+      <p class="message">Loading products...</p>
+    </div>
+
+    <a href="products.html" class="browse-btn">
+      Browse All Products
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <!-- <p>© 2026 Olive & Co. All rights reserved.</p> -->
+    <! -- <p>© 2026 Shop & Sleep. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const API = "http://localhost:5000/api/products";
+
+    const productGrid = document.getElementById("productGrid");
+
+    const categoryIcons = {
+      Electronics: "💻",
+      Clothing: "👕",
+      Groceries: "🥑",
+      Books: "📚",
+      Other: "🛍️"
+    };
+
+    function escapeHTML(value) {
+      const div = document.createElement("div");
+      div.textContent = value ?? "";
+      return div.innerHTML;
+    }
+
+    async function loadFeaturedProducts() {
+      try {
+        const response = await fetch(API);
+
+        if (!response.ok) {
+          throw new Error("Unable to load products");
+        }
+
+        const data = await response.json();
+        const products = (data.products || []).slice(0, 4);
+
+        if (products.length === 0) {
+          productGrid.innerHTML =
+            '<p class="message">No products available yet.</p>';
+          return;
+        }
+
+        productGrid.innerHTML = products.map(product => {
+          const icon = categoryIcons[product.category] || "🛍️";
+
+          return `
+            <div class="product-card">
+              <div class="product-icon">${icon}</div>
+
+              <h3>${escapeHTML(product.name)}</h3>
+
+              <p>${escapeHTML(product.description || "Everyday essential")}</p>
+
+              <div class="price">₹${Number(product.price).toFixed(2)}</div>
+
+              <div class="stock">
+                ${product.quantity > 0
+                  ? "In Stock"
+                  : "Out of Stock"}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      } catch (error) {
+        productGrid.innerHTML =
+          '<p class="message">Could not load products. Please try again later.</p>';
+
+        console.error(error);
+      }
+    }
+
+    loadFeaturedProducts();
+  </script>
+
+</body>
+</html>

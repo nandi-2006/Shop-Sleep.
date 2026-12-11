@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist | Shop & Sleep</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #F9F7F2;
+      color: #333;
+    }
+
+    nav {
+      background: #F2EBDD;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #642D3B;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+    }
+
+    nav a:hover {
+      color: #642D3B;
+    }
+
+    .heading {
+      text-align: center;
+      padding: 45px 8% 20px;
+    }
+
+    .heading h1 {
+      color: #642D3B;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .heading p {
+      color: #777;
+    }
+
+    .product-grid {
+      padding: 30px 8% 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .product-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .product-icon {
+      height: 140px;
+      background: #E5E6DE;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 50px;
+      margin-bottom: 18px;
+    }
+
+    .product-card h3 {
+      color: #642D3B;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    button {
+      border: none;
+      padding: 11px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .remove-btn {
+      background: #642D3B;
+      color: white;
+    }
+
+    .remove-btn:hover {
+      background: #48202B;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      color: #777;
+    }
+
+    .browse-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 22px;
+      background: #642D3B;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    footer {
+      background: #642D3B;
+      color: #F2EBDD;
+      text-align: center;
+      padding: 25px;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+  <div class="logo">Shop & Sleep</div>
+
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="wishlist.html">Wishlist ❤️</a></li>
+    <li><a href="cart.html">Cart 🛒</a></li>
+  </ul>
+</nav>
+
+  <section class="heading">
+    <h1>My Wishlist ❤️</h1>
+    <p>Your favourite products, all in one place.</p>
+  </section>
+
+  <section class="product-grid" id="wishlistGrid"></section>
+
+  <footer>
+    <p>© 2026 Shop & Sleep. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const wishlistGrid = document.getElementById("wishlistGrid");
+
+    const categoryIcons = {
+      Electronics: "💻",
+      Clothing: "👕",
+      Groceries: "🥑",
+      Books: "📚",
+      Other: "🛍️"
+    };
+
+    function escapeHTML(value) {
+      const div = document.createElement("div");
+      div.textContent = value ?? "";
+      return div.innerHTML;
+    }
+
+    function loadWishlist() {
+      const wishlist = JSON.parse(
+        localStorage.getItem("shopSleepWishlist") || "[]"
+      );
+
+      if (wishlist.length === 0) {
+        wishlistGrid.innerHTML = `
+          <div class="empty">
+            <h2>Your wishlist is empty!</h2>
+            <p>Explore our products and save your favourites here.</p>
+            <a href="products.html" class="browse-btn">
+              Browse Products
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      wishlistGrid.innerHTML = wishlist.map(product => {
+        const icon = categoryIcons[product.category] || "🛍️";
+
+        return `
+          <div class="product-card">
+            <div class="product-icon">${icon}</div>
+
+            <h3>${escapeHTML(product.name)}</h3>
+
+            <p>${escapeHTML(product.description || "Everyday essential")}</p>
+
+            <div class="price">
+              ₹${Number(product.price).toFixed(2)}
+            </div>
+
+            <button
+              class="remove-btn"
+              onclick="removeFromWishlist('${escapeHTML(product._id)}')"
+            >
+              Remove ❤️
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function removeFromWishlist(productId) {
+      let wishlist = JSON.parse(
+        localStorage.getItem("shopSleepWishlist") || "[]"
+      );
+
+      wishlist = wishlist.filter(
+        product => String(product._id) !== String(productId)
+      );
+
+      localStorage.setItem(
+        "shopSleepWishlist",
+        JSON.stringify(wishlist)
+      );
+
+      loadWishlist();
+    }
+
+    loadWishlist();
+  </script>
+
+</body>
+</html>
